@@ -1,0 +1,51 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="Arturo.Humanez (generated)" id="1781222618174-1">
+        <createTable tableName="DEPARTAMENTO">
+            <column autoIncrement="true" name="ID" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_DEPARTAMENTO"/>
+            </column>
+            <column name="NOMBRE" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CODIGO" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="UBICACION" type="VARCHAR(100)"/>
+            <column name="PRESUPUESTO" type="DECIMAL(12, 2)"/>
+            <column defaultValueBoolean="true" name="ACTIVO" type="BOOLEAN"/>
+            <column name="FECHA_CREACION" type="date"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="Arturo.Humanez (generated)" id="1781222618174-2">
+        <createTable tableName="EMPLEADO">
+            <column autoIncrement="true" name="ID" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_EMPLEADO"/>
+            </column>
+            <column name="NOMBRE" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="APELLIDO" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="EMAIL" type="VARCHAR(150)"/>
+            <column name="TELEFONO" type="VARCHAR(20)"/>
+            <column name="FECHA_INGRESO" type="date"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="Arturo.Humanez (generated)" id="1781222618174-3">
+        <createTable tableName="PERSON">
+            <column autoIncrement="true" name="ID" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_PERSON"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CITY" type="VARCHAR(255)"/>
+            <column name="COUNTRY" type="VARCHAR(2)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="Arturo.Humanez (generated)" id="1781222618174-4">
+        <addUniqueConstraint columnNames="CODIGO" constraintName="CONSTRAINT_3" tableName="DEPARTAMENTO"/>
+    </changeSet>
+</databaseChangeLog>

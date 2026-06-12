@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1" author="arturo.humanez">
+        <comment>Crear tabla empleado con 5 atributos</comment>
+        <createTable tableName="empleado">
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nombre" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="apellido" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="varchar(150)"/>
+            <column name="telefono" type="varchar(20)"/>
+            <column name="fecha_ingreso" type="date"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="arturo.humanez">
+        <comment>Crear tabla departamento con 6 atributos</comment>
+        <createTable tableName="departamento">
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nombre" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="codigo" type="varchar(10)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="ubicacion" type="varchar(100)"/>
+            <column name="presupuesto" type="decimal(12,2)"/>
+            <column name="activo" type="boolean" defaultValueBoolean="true"/>
+            <column name="fecha_creacion" type="date"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="arturo.humanez">
+        <comment>Insertar datos en empleado</comment>
+        <insert tableName="empleado">
+            <column name="nombre" value="Carlos"/>
+            <column name="apellido" value="Ramirez"/>
+            <column name="email" value="carlos@empresa.com"/>
+            <column name="telefono" value="555-0001"/>
+            <column name="fecha_ingreso" valueDate="2025-01-15"/>
+        </insert>
+        <insert tableName="empleado">
+            <column name="nombre" value="Laura"/>
+            <column name="apellido" value="Mendez"/>
+            <column name="email" value="laura@empresa.com"/>
+            <column name="telefono" value="555-0002"/>
+            <column name="fecha_ingreso" valueDate="2025-03-20"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="4" author="arturo.humanez">
+        <comment>Crear stored procedure para buscar empleado</comment>
+        <createProcedure>
+            CREATE ALIAS buscar_empleado AS $$
+            ResultSet buscarEmpleado(Connection conn, String nombre) throws SQLException {
+                PreparedStatement ps = conn.prepareStatement(
+                    "SELECT * FROM empleado WHERE nombre LIKE ?"
+                );
+                ps.setString(1, "%" + nombre + "%");
+                return ps.executeQuery();
+            }
+            $$;
+        </createProcedure>
+        <rollback>
+            DROP ALIAS IF EXISTS buscar_empleado;
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
